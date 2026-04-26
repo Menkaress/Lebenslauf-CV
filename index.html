@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maksim Bogachuk</title>
+    <link rel="icon" type="image/x-icon" href="/assets/web.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --black: #000000;
+        --dark: #0a0a0a;
+        --card: #111111;
+        --border: #1a1a1a;
+        --text: #ffffff;
+        --text-dim: #888888;
+        --text-muted: #555555;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--black);
+        color: var(--text);
+        line-height: 1.6;
+        font-size: 15px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--text);
+        color: var(--black);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-weight: 600;
+        font-size: 0.9rem;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem;
+        color: var(--text-dim);
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      /* Main */
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem 6rem;
+      }
+
+      /* Hero */
+      .hero {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .avatar {
+        width: 188px;
+        height: 188px;
+        border-radius: 50%;
+        margin-bottom: 1.5rem;
+        border: 2px solid var(--border);
+        object-fit: cover;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.25rem;
+      }
+
+      .hero .title {
+        color: var(--text-dim);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero .bio {
+        color: var(--text-dim);
+        font-size: 0.9rem;
+        max-width: 400px;
+        margin: 0 auto 1.5rem;
+        line-height: 1.7;
+      }
+
+      .contact-row {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .contact-item {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        transition: all 0.2s;
+      }
+
+      .contact-item:hover {
+        border-color: var(--text-muted);
+        color: var(--text-dim);
+      }
+
+      /* Section */
+      section {
+        margin-bottom: 3rem;
+      }
+
+      .section-title {
+        font-size: 0.7rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      /* Timeline */
+      .timeline-item {
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .timeline-item:last-child {
+        border-bottom: none;
+      }
+
+      .timeline-item h3 {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0.15rem;
+      }
+
+      .timeline-item .org {
+        font-size: 0.85rem;
+        color: var(--text-dim);
+      }
+
+      .timeline-item .date {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+      }
+
+      /* Projects */
+      .project {
+        display: block;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--border);
+        transition: opacity 0.2s;
+      }
+
+      .project:last-child {
+        border-bottom: none;
+      }
+
+      .project:hover {
+        opacity: 0.7;
+      }
+
+      .project h3 {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0.35rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .project h3::after {
+        content: "↗";
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .project p {
+        font-size: 0.85rem;
+        color: var(--text-dim);
+        margin-bottom: 0.75rem;
+        line-height: 1.6;
+      }
+
+      .tags {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        padding: 0.2rem 0.5rem;
+        background: var(--card);
+        border-radius: 4px;
+      }
+
+      /* Skills */
+      .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .skill {
+        font-size: 0.8rem;
+        color: var(--text-dim);
+        padding: 0.5rem 1rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        transition: all 0.2s;
+      }
+
+      .skill:hover {
+        border-color: var(--text-muted);
+        color: var(--text);
+      }
+
+      /* Interests */
+      .interests-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .interest {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--text-dim);
+      }
+
+      .interest i {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        width: 1.25rem;
+      }
+
+      /* Social */
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      .social-link {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text-dim);
+        font-size: 1rem;
+        transition: all 0.2s;
+      }
+
+      .social-link:hover {
+        border-color: var(--text-muted);
+        color: var(--text);
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 2rem 1.5rem;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        border-top: 1px solid var(--border);
+      }
+
+      /* Responsive */
+      @media (max-width: 480px) {
+        main {
+          padding: 3rem 1.25rem 4rem;
+        }
+
+        .hero h1 {
+          font-size: 1.35rem;
+        }
+
+        .contact-row {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .interests-list {
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="logo">Lebenslauf</div>
+        <nav class="nav-links">
+          <a href="mailto:maximbogaciuc@gmail.com">Email</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img src="photo.png" alt="Maksim Bogachuk" class="avatar" />
+        <h1>Maksim Bogachuk</h1>
+        <p class="title">Software Developer</p>
+        <p class="bio">
+          Ich entwickle Webanwendungen und löse praktische Probleme mit Code.
+          HTML und CSS habe ich mir selbst beigebracht und erstelle damit eigene
+          Webseiten. Zurzeit mache ich die berufsvorbereitende Weiterbildung
+          „AsaFlex“ beim BWHW in Büdingen.
+        </p>
+        <div class="contact-row">
+          <span class="contact-item">maximbogaciuc@gmail.com</span>
+          <span class="contact-item">0177 850 8130</span>
+          <span class="contact-item">Heinestraße 18, 63674 Altenstadt</span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Schulbildung</h2>
+        <div class="timeline-item">
+          <h3>Schulbesuch bis Klasse 11</h3>
+          <p class="org">Lichtenberg-Gymnasium, Bruchköbel</p>
+          <p class="date">09/2022 - 07/2024</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Realschulabschluss</h3>
+          <p class="org">Bertha-von-Suttner-Schule, Nidderau</p>
+          <p class="date">09/2020 - 07/2022</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Schulbesuch bis Klasse 8</h3>
+          <p class="org">Titu Maiorescu-Gymnasium, Chisinau</p>
+          <p class="date">08/2012 - 07/2020</p>
+        </div>
+      </section>
+
+			<section>
+				<h2 class="section-title">Sprachkenntnisse</h2>
+			
+				<div class="timeline-item">
+					<h3>Deutsch</h3>
+					<p class="org">Gut</p>
+				</div>
+			
+				<div class="timeline-item">
+					<h3>Englisch</h3>
+					<p class="org">Gut</p>
+				</div>
+			
+				<div class="timeline-item">
+					<h3>Russisch</h3>
+					<p class="org">Muttersprache</p>
+				</div>
+				<div class="timeline-item">
+					<h3>Rumänisch</h3>
+					<p class="org">Grundkenntnisse</p>
+				</div>
+			</section>
+
+      <section>
+        <h2 class="section-title">Hobbies und Freizeit</h2>
+        <div class="skills-list">
+          <span class="skill">Volleyball</span>
+          <span class="skill">Schwimmen</span>
+          <span class="skill">Webseiten erstellen</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 Maksim Bogachuk</footer>
+  </body>
+</html>
